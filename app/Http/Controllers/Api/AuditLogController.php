@@ -5,8 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Brand;
+use App\Models\City;
+use App\Models\Country;
 use App\Models\Customer;
+use App\Models\Location;
 use App\Models\Profile;
+use App\Models\Province;
 use App\Models\Tire;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -19,6 +23,10 @@ class AuditLogController extends Controller
         'Tire' => Tire::class,
         'Brand' => Brand::class,
         'Customer' => Customer::class,
+        'Location' => Location::class,
+        'Country' => Country::class,
+        'Province' => Province::class,
+        'City' => City::class,
         'User' => User::class,
         'Profile' => Profile::class,
         'Role' => Role::class,

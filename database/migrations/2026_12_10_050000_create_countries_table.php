@@ -6,18 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
-        Schema::create('paises', function (Blueprint $table) {
+        Schema::create('countries', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 100)->unique();
-            $table->char('codigo_iso', 2)->unique(); // ISO 3166-1 alfa-2, ej. EC
+            $table->string('name', 100)->unique();
+            $table->char('iso_code', 2)->unique(); // ISO 3166-1 alfa-2: EC
             $table->timestamps();
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        Schema::dropIfExists('paises');
+        Schema::dropIfExists('countries');
     }
 };
